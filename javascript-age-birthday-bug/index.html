@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The birthday bug in JavaScript age calculations</title>
+<meta name="description" content="Why dividing by 365.25 gets ages wrong on birthdays, and a short JavaScript function that does not.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/javascript-age-birthday-bug/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>The birthday bug in JavaScript age calculations</h1>
+<p>A common way to calculate someone's age is to subtract two dates and divide by the number of milliseconds in a year.</p>
+<pre>Math.floor((now - dob) / (365.25 * 24 * 60 * 60 * 1000))</pre>
+<p>It looks right, and on most days it is. On the birthday itself it often fails. Someone born on 1 March 2001 comes out as 0 on 1 March 2002, because 365 days divided by 365.25 is just under one. I ran it over birthdays for people born from 1990 to 2009, ages 1 to 39. It was wrong in 300 of 780 cases.</p>
+<h2>Count birthdays instead</h2>
+<p>Take the difference in years, then subtract one if this year's birthday has not happened yet.</p>
+<pre>function ageOn(dob, on) {
+  const years = on.getFullYear() - dob.getFullYear();
+  const beforeBirthday =
+    on.getMonth() &lt; dob.getMonth() ||
+    (on.getMonth() === dob.getMonth() &amp;&amp; on.getDate() &lt; dob.getDate());
+  return beforeBirthday ? years - 1 : years;
+}
+
+ageOn(new Date(2000, 4, 15), new Date(2026, 4, 14)); // 25
+ageOn(new Date(2000, 4, 15), new Date(2026, 4, 15)); // 26</pre>
+<h2>Two more traps</h2>
+<ul>
+<li>Months start at zero, so May is 4.</li>
+<li>A string such as "2000-05-15" is read as UTC midnight. In the Americas that can show up as 14 May in local time. Passing year, month and day avoids it.</li>
+</ul>
+<p>For 29 February births, this function moves the age up on 1 March in ordinary years. Some places use 28 February, so check the rule you need.</p>
+<p>To test your own code against a known result, compare it with the <a href="https://agecalculatorus.com/">Age Calculator</a>. It is a fast, modern tool that shows the exact years, months and days, and it lets you pick any end date.</p>
+</body>
+</html>

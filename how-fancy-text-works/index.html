@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How fancy text works: it is Unicode, not a font</title>
+<meta name="description" content="What a fancy text generator actually does, with a small JavaScript example and the cases where styled text causes trouble.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/how-fancy-text-works/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>How fancy text works: it is Unicode, not a font</h1>
+<p>When you paste 𝐛𝐨𝐥𝐝 text into an Instagram bio, no font is being applied. Each letter has been swapped for a different character that happens to look bold.</p>
+<h2>Where the letters come from</h2>
+<p>Unicode has a block called Mathematical Alphanumeric Symbols, with 996 letters and digits in bold, italic, script and other shapes. It was made for equations. Generators borrow it for names and captions.</p>
+<pre>const bold = s =&gt; [...s].map(c =&gt; {
+  const n = c.codePointAt(0);
+  if (n &gt;= 65 &amp;&amp; n &lt;= 90)  return String.fromCodePoint(0x1D400 + n - 65);
+  if (n &gt;= 97 &amp;&amp; n &lt;= 122) return String.fromCodePoint(0x1D41A + n - 97);
+  if (n &gt;= 48 &amp;&amp; n &lt;= 57)  return String.fromCodePoint(0x1D7CE + n - 48);
+  return c;
+}).join('');
+
+bold('Hello 42'); // 𝐇𝐞𝐥𝐥𝐨 𝟒𝟐</pre>
+<h2>What to watch for</h2>
+<ul>
+<li>Length changes. "Hello 42" has a JavaScript length of 8, but the bold version has 15, because each styled letter takes two code units.</li>
+<li>Screen readers may read styled text badly or skip it. Keep names and important details in normal letters.</li>
+<li>Some apps show empty boxes when the device has no glyph for a character.</li>
+<li>To get plain text back, call <code>normalize('NFKC')</code> on the string.</li>
+</ul>
+<p>If you want to see many styles at once, <a href="https://fancytextgenlab.com/">Fancy Text Gen Lab</a> is a quick, modern generator with 715 styles for names, bios and captions. You type once and copy the one you like.</p>
+</body>
+</html>
