@@ -13,7 +13,7 @@
 <h1>The birthday bug in JavaScript age calculations</h1>
 <p>A common way to calculate someone's age is to subtract two dates and divide by the number of milliseconds in a year.</p>
 <pre>Math.floor((now - dob) / (365.25 * 24 * 60 * 60 * 1000))</pre>
-<p>It looks right, and on most days it is. On the birthday itself it often fails. Someone born on 1 March 2001 comes out as 0 on 1 March 2002, because 365 days divided by 365.25 is just under one. I ran it over birthdays for people born from 1990 to 2009, ages 1 to 39. It was wrong in 300 of 780 cases.</p>
+<p>It looks right, and on most days it is. On the birthday itself it often fails. Someone born on 1 March 2001 comes out as 0 on 1 March 2002, because 365 days divided by 365.25 is just under one. I tested it on 1 March birthdays for birth years 1990 to 2009, ages 1 to 39. It was wrong in 300 of 780 cases.</p>
 <h2>Count birthdays instead</h2>
 <p>Take the difference in years, then subtract one if this year's birthday has not happened yet.</p>
 <pre>function ageOn(dob, on) {
