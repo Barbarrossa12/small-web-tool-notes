@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why −3² gives 9 in Excel and −9 in Python</title>
+<meta name="description" content="Two tools, one expression, opposite answers. How operator precedence decides what happens to the minus sign.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/negative-square-calculator/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>Why −3² gives 9 in Excel and −9 in Python</h1>
+<p>Type <code>=-3^2</code> into Excel and you get 9. Type <code>-3**2</code> into Python and you get -9. Neither is broken. They disagree about what the minus sign belongs to.</p>
+<h2>Two readings</h2>
+<ul>
+<li>Excel and Google Sheets attach the minus to the 3 first, so they compute (−3) × (−3) = 9.</li>
+<li>Python, like ordinary written maths, squares first and then applies the minus: −(3 × 3) = −9.</li>
+</ul>
+<p>JavaScript refuses to choose. <code>-3 ** 2</code> is a syntax error, and you have to add parentheses.</p>
+<h2>It only shows up with a leading minus</h2>
+<p>Write <code>=5-3^2</code> in Excel and the answer is −4, the normal one. There the minus is a subtraction, which comes after the power. That is why the problem can hide in a spreadsheet for a long time.</p>
+<h2>The fix</h2>
+<p>Use parentheses every time. In Excel, <code>=(-3)^2</code> is always 9 and <code>=-(3^2)</code> is always −9, and the same holds in any other tool.</p>
+<p>To try both forms, this <a href="https://minlommeregner.dk/en/scientific-calculator/">online scientific calculator</a> has parentheses, powers and roots. It is part of Min Lommeregner, a fast, tidy set of free calculators in Danish and English with no sign-up.</p>
+</body>
+</html>

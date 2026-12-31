@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Excel age formula that fails on birthdays</title>
+<meta name="description" content="Why dividing days by 365.25 gives the wrong age on some birthdays, and what to use instead.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/excel-age-formula-that-breaks/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>The Excel age formula that fails on birthdays</h1>
+<p>A common way to get someone's age in Excel is <code>=INT((B2-A2)/365.25)</code>, with the birth date in A2 and today's date in B2. It works on most days, then fails on some birthdays.</p>
+<h2>Where it fails</h2>
+<p>Take a birth date of 1 March 2001 and check it on 1 March 2002. Exactly 365 days have passed. Divide by 365.25 and you get 0.9993, which INT turns into 0. The child has just turned one and the sheet says zero.</p>
+<p>The average year length is right over four years, but a birthday is a calendar date and not an average.</p>
+<h2>What to use</h2>
+<pre>=DATEDIF(A2,B2,"Y")</pre>
+<p>This counts completed years by the calendar and returns 1 for the example above. It works in Google Sheets as well.</p>
+<h2>Two things to check</h2>
+<ul>
+<li>Both cells must hold real dates, not text. Writing <code>=DATE(2001,3,1)</code> also avoids any day and month mix-up.</li>
+<li>Do not rely on the "MD" unit for leftover days. Microsoft warns that it can return wrong results.</li>
+</ul>
+<p>There are more formulas, including months and blank cells, in this guide to <a href="https://agecalculatorus.com/calculate-age-in-excel/">calculating age in Excel</a>. Age Calculator US also has quick, free tools for exact age and age difference, useful for checking a row or two of your sheet.</p>
+</body>
+</html>

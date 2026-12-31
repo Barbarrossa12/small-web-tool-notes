@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Instagram Story safe zone template in CSS</title>
+<meta name="description" content="Turn the 14, 35 and 6 percent margins for Story ads into pixels, and draw them as a guide over a 1080 by 1920 canvas.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/instagram-story-safe-zone-css/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>An Instagram Story safe zone template in CSS</h1>
+<p>Meta's guide for Stories image ads asks you to keep text and logos out of the top 14%, the bottom 35% and 6% on each side. Percentages are hard to design with, so here they are in pixels for a 1080 × 1920 canvas.</p>
+<table>
+<tr><th>Edge</th><th>Margin</th><th>Pixels</th></tr>
+<tr><td>Top</td><td>14%</td><td>269</td></tr>
+<tr><td>Bottom</td><td>35%</td><td>672</td></tr>
+<tr><td>Left and right</td><td>6%</td><td>65 each</td></tr>
+</table>
+<p>What is left is a box of about 950 × 979 pixels, only slightly taller than a square. That is far less room than the tall canvas suggests.</p>
+<h2>Draw it as an overlay</h2>
+<pre>.story {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+}
+.story::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  bottom: 35%;
+  left: 6%;
+  right: 6%;
+  outline: 4px dashed red;
+}</pre>
+<p>Use <code>top</code> and <code>bottom</code> here, not padding. Percentage padding is measured from the width, so 14% would come out as 151 pixels, not 269.</p>
+<p>Hide the outline before you export. For an ordinary Story the margins are a sensible guide and not a rule.</p>
+<p>The background to these figures, with a worked example, is in this guide to <a href="https://invisibleviewer.com/blog/instagram-story-size-safe-zones/">Instagram Story size and safe zones</a>. Invisible Viewer is a clean, quick site for public Instagram profiles, with clear guides on Stories, Reels and Highlights.</p>
+</body>
+</html>
