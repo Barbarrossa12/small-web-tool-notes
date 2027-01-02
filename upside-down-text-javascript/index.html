@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upside-down text in JavaScript: swap, then reverse</title>
+<meta name="description" content="Turning a word upside down takes two steps, and the second one is easy to forget.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/upside-down-text-javascript/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>Upside-down text in JavaScript: swap, then reverse</h1>
+<p>There is no "rotate" command for plain text. Upside-down writing is a trick with two steps: swap each letter for a character that looks like it turned over, then reverse the order.</p>
+<pre><code>const flip = {
+  a: &#x27;ɐ&#x27;, b: &#x27;q&#x27;, c: &#x27;ɔ&#x27;, d: &#x27;p&#x27;, e: &#x27;ǝ&#x27;, f: &#x27;ɟ&#x27;, g: &#x27;ƃ&#x27;, h: &#x27;ɥ&#x27;, i: &#x27;ᴉ&#x27;,
+  j: &#x27;ɾ&#x27;, k: &#x27;ʞ&#x27;, m: &#x27;ɯ&#x27;, n: &#x27;u&#x27;, p: &#x27;d&#x27;, q: &#x27;b&#x27;, r: &#x27;ɹ&#x27;, t: &#x27;ʇ&#x27;, u: &#x27;n&#x27;,
+  v: &#x27;ʌ&#x27;, w: &#x27;ʍ&#x27;, y: &#x27;ʎ&#x27;
+};
+
+function upsideDown(text) {
+  return [...text.toLowerCase()].map(c =&gt; flip[c] ?? c).reverse().join(&#x27;&#x27;);
+}
+
+upsideDown(&#x27;hello&#x27;); // &#x27;ollǝɥ&#x27;</code></pre>
+<p>Skip the reverse and every letter is upside down but the word still runs the wrong way when you turn the screen. Skip the swap and you only have a word spelled backwards.</p>
+<h2>Two details worth knowing</h2>
+<p><code>[...text]</code> is safer than <code>text.split('')</code>. Splitting cuts an emoji into two broken halves, while the spread keeps it whole.</p>
+<p>Some letters need no swap. The letters o, s, x and z look the same after half a turn, and n and u simply trade places.</p>
+<h2>Where it goes wrong</h2>
+<p>The stand-ins come from several alphabets, so a screen reader may read them as something else. Keep dates, addresses and instructions in normal text. This <a href="https://fancytextgenlab.com/blog/upside-down-text-guide/">guide to upside-down text</a> covers punctuation and capitals too, with examples you can copy in one tap.</p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat years in JavaScript: a formula in three pieces</title>
+<meta name="description" content="Why multiplying by seven fails for cats, and a short function that handles fractions of a year.">
+<link rel="canonical" href="https://barbarrossa12.github.io/small-web-tool-notes/cat-years-in-javascript/">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<p><a href="../">Small Web Tool Notes</a></p>
+<h1>Cat years in JavaScript: a formula in three pieces</h1>
+<p>Multiplying a cat's age by seven gives a one-year-old cat the age of a first-grader. A one-year-old cat can already have kittens, so the number is clearly off.</p>
+<p>The usual rule of thumb has three pieces. The first year counts as 15 human years. The second adds 9, which makes 24. Every year after that adds 4.</p>
+<pre><code>function catToHuman(age) {
+  if (age &lt;= 1) return age * 15;
+  if (age &lt;= 2) return 15 + (age - 1) * 9;
+  return 24 + (age - 2) * 4;
+}</code></pre>
+<table>
+<tr><th>Cat</th><th>Human years</th><th>Times seven</th></tr>
+<tr><td>1</td><td>15</td><td>7</td></tr>
+<tr><td>1.5</td><td>19.5</td><td>10.5</td></tr>
+<tr><td>2</td><td>24</td><td>14</td></tr>
+<tr><td>10</td><td>56</td><td>70</td></tr>
+<tr><td>15</td><td>76</td><td>105</td></tr>
+</table>
+<p>The two methods cross at about five and a third years. Before that, times seven is too low. After it, times seven runs ahead, and by 15 the gap is 29 years.</p>
+<p>The function draws a straight line inside each piece, so months work too: pass 2.25 for two years and three months and you get 25. It is an approximation, not a medical scale. To check your own output, this <a href="https://agecalculatorus.com/cat-age-calculator/">cat age calculator</a> uses the same steps and answers instantly.</p>
+</body>
+</html>
